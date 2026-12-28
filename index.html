@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VU Cover Studio — Varendra University</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C04020'/%3E%3Ctext x='16' y='22' font-size='14' font-family='Georgia' font-weight='700' fill='white' text-anchor='middle'%3EVU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Varendra University logo">
+      <div>
+        <strong>VU Cover Studio</strong>
+        <span>Varendra University</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" data-view="dashboard" href="#/dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a class="nav-item" data-view="cover" href="#/cover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+        Cover Page
+      </a>
+      <a class="nav-item" data-view="index" href="#/index">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>
+        Index Page
+      </a>
+      <a class="nav-item" data-view="templates" href="#/templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Templates
+      </a>
+      <a class="nav-item" data-view="drafts" href="#/drafts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        Saved Drafts
+      </a>
+      <a class="nav-item" data-view="guide" href="#/guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Format Guide
+      </a>
+    </nav>
+    <div class="side-foot"><b>Cover Page & Index Studio</b><br>for Varendra University<br>Dept. of CSE</div>
+  </aside>
+
+  <!-- ============ MAIN SHELL ============ -->
+  <div class="shell">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="top-actions"><span class="pill" id="topDept">CSE</span></div>
+    </header>
+
+    <main class="content">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero card">
+          <div>
+            <h2>Lab reports & assignments, ready to print</h2>
+            <p>Choose a course, create a lab report or assignment cover, and optionally include your assignment text. Everything stays in your browser.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#/cover">Create cover page</a>
+              <a class="btn" href="#/index">Create index page</a>
+              <a class="btn" href="#/templates">Browse templates</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat card"><span class="stat-num" id="statDrafts">0</span><span>Saved drafts</span></div>
+          <div class="stat card"><span class="stat-num">16</span><span>Templates</span></div>
+          <div class="stat card"><span class="stat-num" id="statCourses">22</span><span>Courses (CSE)</span></div>
+          <div class="stat card"><span class="stat-num">5</span><span>Departments</span></div>
+        </div>
+
+        <h2 class="sec-title">Recent drafts <small>saved in this browser</small></h2>
+        <div id="recentDrafts" class="draft-list"></div>
+      </section>
+
+      <!-- ================= COVER PAGE ================= -->
+      <section class="view" id="view-cover">
+        <div class="maker">
+          <div class="form-col">
+
+            <div class="card">
+              <h3>Document type</h3>
+              <div class="document-toggle" role="group" aria-label="Document type">
+                <button type="button" data-kind="lab">Lab report</button>
+                <button type="button" data-kind="assignment">Assignment</button>
+              </div>
+              <p class="hint">Assignment mode can include your written work after the cover.</p>
+            </div>
+            <div class="card">
+              <h3>Course</h3>
+              <label>Department
+                <select id="deptSel"></select>
+              </label>
+              <label>Course preset (optional)
+                <select id="courseSel"></select>
+              </label>
+              <div class="row2"><label>Course code<input data-bind="courseCode" placeholder="e.g. CSE 2206"></label><label>Course name<input data-bind="courseName" placeholder="Enter course name"></label></div>
+              <div class="row2">
+                <label><span id="numberLabel">Lab report no.</span>
+                  <input type="number" min="1" data-bind="reportNo">
+                </label>
+                <label>Batch (e.g. 34th)
+                  <input data-bind="batch" placeholder="34th">
+                </label>
+              </div>
+              <label><span id="titleLabel">Experiment / report title</span>
+                <input data-bind="expName" placeholder="e.g. Use of DDL and DML commands in SQL">
+              </label>
+              <div class="row2">
+                <label id="performanceLabel">Date of performance
+                  <input type="date" data-bind="perf">
+                </label>
+                <label>Date of submission
+                  <input type="date" data-bind="sub">
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Your details</h3>
+              <label>Name
+                <input id="stuName" data-bind="name" placeholder="e.g. Abdus Sobhan">
+              </label>
+              <div class="row2">
+                <label>Student ID
+                  <input id="stuId" data-bind="sid" inputmode="numeric" placeholder="e.g. 241311069">
+                </label>
+                <label>Section
+                  <input data-bind="section" placeholder="e.g. B">
+                </label>
+              </div>
+              <div class="row2">
+                <label>Semester
+                  <select data-bind="semester">
+                    <option value="1st">1st</option><option value="2nd">2nd</option>
+                    <option value="3rd">3rd</option><option value="4th">4th</option>
+                    <option value="5th">5th</option><option value="6th">6th</option>
+                    <option value="7th">7th</option><option value="8th">8th</option>
+                  </select>
+                </label>
+                <label>Session (optional)
+                  <input data-bind="session" placeholder="e.g. 2021-22">
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Group members <span class="hint" style="float:right">optional, up to 4</span></h3>
+              <div id="members"></div>
+              <div class="row2">
+                <button class="btn small" id="memAdd">Add member</button>
+                <button class="btn small" id="memRem" disabled>Remove last</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Submitted to <span class="hint" style="float:right">up to 2 teachers</span></h3>
+              <div id="teachers"></div>
+              <div class="row2">
+                <button class="btn small" id="teachAdd">Add teacher</button>
+                <button class="btn small" id="teachRem" disabled>Remove last</button>
+              </div>
+            </div>
+
+            <div class="card assignment-only" id="assignmentCard" hidden>
+              <h3>Assignment content</h3>
+              <label>Write or paste your assignment
+                <textarea data-bind="assignmentBody" rows="12" placeholder="Your assignment text goes here. Leave blank for a cover only."></textarea>
+              </label>
+              <p class="hint">Plain text is added after the cover and flows across A4 pages. Images and rich formatting are not supported.</p>
+            </div>
+            <div class="card">
+              <h3>Text weight</h3>
+              <p class="hint">Choose a weight for each section in the preview and PDF.</p>
+              <div id="weightControls" class="weight-grid"></div>
+            </div>
+            <div class="card">
+              <h3>Template</h3>
+              <div class="tpl-row" id="tplRow"></div>
+              <label class="switch"><input type="checkbox" id="borderChk" data-bind="border">Add page border</label>
+            </div>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-box" id="coverPreview"></div>
+            <p class="hint" id="assignmentPreviewNote" hidden>Assignment text will follow the cover in the downloaded PDF.</p>
+            <div class="preview-actions">
+              <button class="btn primary" id="dlCover">Download PDF</button>
+              <button class="btn" id="saveDraft">Save draft</button>
+              <button class="btn ghost" id="resetForm">Reset</button>
+            </div>
+            <p class="hint" style="margin-top:8px">The preview updates live. PDF prints on A4 with Times New Roman metrics.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INDEX PAGE ================= -->
+      <section class="view" id="view-index">
+        <div class="maker">
+          <div class="form-col">
+            <div class="card">
+              <h3>Index details</h3>
+              <label>Department<select id="idxDept"></select></label>
+              <label>Student name<input data-bind="name" placeholder="Your name"></label>
+              <div class="row2"><label>Student ID<input data-bind="sid" placeholder="Student ID"></label><label>Section<input data-bind="section" placeholder="Section"></label></div>
+              <label>Semester<input data-bind="semester" placeholder="e.g. 4th"></label>
+              <label>Course preset (optional)<select id="idxCourse"></select></label>
+              <div class="row2"><label>Course code<input data-bind="courseCode" placeholder="e.g. CSE 2206"></label><label>Course name<input data-bind="courseName" placeholder="Enter course name"></label></div>
+              <div class="idx-top">
+                <label style="flex:0 0 auto">Number of rows (1–20)
+                  <input type="number" id="idxCount" min="1" max="20" value="1">
+                </label>
+                <div class="step">
+                  <button class="btn small" id="idxRem" disabled>−</button>
+                  <button class="btn small" id="idxAdd">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Rows</h3>
+              <div class="tablewrap">
+                <table class="grid">
+                  <thead>
+                    <tr><th>#</th><th>Topic no.</th><th>Topic name</th><th>Date of performance</th><th>Date of submission</th><th></th></tr>
+                  </thead>
+                  <tbody id="idxRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-box" id="indexPreview"></div>
+            <div class="preview-actions">
+              <button class="btn primary" id="dlIndex">Download PDF</button>
+            </div>
+            <p class="hint" style="margin-top:8px">Signature and Remark columns stay blank on the printout.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TEMPLATES ================= -->
+      <section class="view" id="view-templates">
+        <h2 class="sec-title">Cover page templates <small>same content, sixteen print styles</small></h2>
+        <div class="gallery" id="gallery"></div>
+      </section>
+
+      <!-- ================= DRAFTS ================= -->
+      <section class="view" id="view-drafts">
+        <h2 class="sec-title">Saved drafts <small>stored in this browser via localStorage</small></h2>
+        <div id="draftList" class="draft-list"></div>
+      </section>
+
+      <!-- ================= GUIDE ================= -->
+      <section class="view" id="view-guide">
+        <h2 class="sec-title">The VU lab report format <small>as used in the departmental DOCX template</small></h2>
+        <div class="guide-grid">
+          <div class="card guide">
+            <h4>Cover page sections, top to bottom</h4>
+            <ul>
+              <li><b>Header</b> — Varendra University, department name, university logo on the right and CSE department logo on the left</li>
+              <li><b>Classic</b> — course code and title followed by the experiment number and name</li>
+              <li><b>Two columns</b> — student details on the left; submitted-to teachers and designations on the right</li>
+              <li><b>Optional details</b> — group members and dates appear below the Classic tables when supplied</li>
+              <li><b>Other templates</b> — alternative layouts include signature lines</li>
+            </ul>
+            <h4>Field spelling from the official DOCX</h4>
+            <div class="mock-fields">
+              <b>Name</b><span>: student name</span>
+              <b>Student ID</b><span>: 9-digit ID</span>
+              <b>Section</b><span>: A / B / …</span>
+              <b>Semester</b><span>: 5th Semester</span>
+              <b>Batch</b><span>: 34th</span>
+              <b>Course Code</b><span>: CSE 3104</span>
+              <b>Course Title</b><span>: Database Management System Lab</span>
+              <b>Submission Date</b><span>: dd-mm-yyyy</span>
+              <b>Submitted To</b><span>1. Name … Designation … (up to 2)</span>
+            </div>
+          </div>
+          <div class="card guide">
+            <h4>Index page</h4>
+            <ul>
+              <li>Header identical to the cover page, plus <code>INDEX</code> and the course line</li>
+              <li>Student name, ID, section, semester, course code and course name above the table</li>
+              <li>Table: Topic No. | Topic Name | Date of Performance | Date of Submission | Signature | Remark</li>
+              <li>Rows: 1–20; dates print as <code>28-12-2026</code> on narrow columns</li>
+            </ul>
+            <h4>Printing tips</h4>
+            <ul>
+              <li>A4, portrait, <b>scale: 100%</b> (no “fit to page”)</li>
+              <li>Times-style standard PDF font</li>
+              <li>The university logo is included; the supplied CSE logo appears for the CSE department</li>
+              <li>Everything runs offline in your browser; no data leaves this machine</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/vendor/jspdf.umd.min.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/dept-logo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
